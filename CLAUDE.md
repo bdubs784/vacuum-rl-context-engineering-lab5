@@ -13,7 +13,8 @@ it must learn only from experience (`state, action, reward, next_state`).
 - Actions: N `(0,1)`, E `(1,0)`, S `(0,-1)`, W `(-1,0)`.
 - Every random run sets a seed so results are reproducible.
 - Every training/evaluation run prints a path log: `step, state, action, next_state, reward`.
-- Work in notebooks under `src/`; commit the `.ipynb` with outputs saved.
+- Code lives in `.py` modules under `src/`; training and evaluation run in notebooks under `src/`
+  that import them. Commit the `.ipynb` with outputs saved.
 
 ## Environment summary
 @.claude/context/environment.md
@@ -23,6 +24,19 @@ it must learn only from experience (`state, action, reward, next_state`).
   `UserPromptSubmit` hook (`scripts/context-switcher.sh`) based on the git branch and prompt keywords.
 - Specialized sub-agents live in `.claude/agents/`. Delegate focused tasks to them
   (environment, Q-learning, experiments, review) instead of doing everything in one context.
+- Repeatable procedures are skills in `.claude/skills/`: `/tune` (hyperparameter sweep),
+  `/render-policy` (policy and Q-value grids), `/submit-check` (Lab 5 deliverables checklist).
+
+## Ownership
+| Agent | Owns | May read `environment-dynamics.md` |
+|---|---|---|
+| environment-builder | `src/vacuum_env.py` (simulator + value-iteration baseline) | yes (only one) |
+| qlearning-agent | `src/q_agent.py` | no |
+| experiment-runner | `src/*.ipynb` | no |
+| code-reviewer | nothing (read-only) | yes, to verify only |
+
+`src/q_agent.py` is guarded by a `PreToolUse` hook (`scripts/model_free_guard.py`): edits that
+touch the environment beyond `reset` / `step` / `actions` are blocked.
 
 ## Decision rule
 When several solutions work, choose the simplest one that keeps the agent model-free.

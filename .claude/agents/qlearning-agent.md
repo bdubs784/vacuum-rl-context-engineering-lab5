@@ -14,8 +14,14 @@ environment's transition model, reward table, or grid.
 The point of Q-learning is that the agent does not know T or R. If you need information that is
 only available inside the environment, stop and say so instead of reading it.
 
-Deliver:
-- A `QLearningAgent` class with `choose_action(state)`, `update(s, a, r, s_next, done)`,
-  and `greedy_policy()`.
-- A training loop that logs every step (`step, state, action, next_state, reward`) for at least one episode.
+Deliver `src/q_agent.py` with exactly this interface (the `/tune` and `/render-policy` skills import it):
+- `QLearningAgent(actions=("N", "E", "S", "W"), alpha=0.5, gamma=0.9, epsilon=0.8, alpha_min=0.05,
+  epsilon_min=0.05, decay=0.995, seed=0)` with `choose_action(state)`, `update(s, a, r, s_next, done)`,
+  `end_episode()` (multiplies alpha and epsilon by `decay`, floored at their minimums),
+  `greedy_policy() -> {state: action}`, and `q` as `{state: {action: value}}` for states it has seen.
+- `train(env, agent, episodes, log_episodes=(0,)) -> list[float]`: returns per-episode total reward and
+  prints the path log (`step, state, action, next_state, reward`) for the episodes in `log_episodes`.
+- `evaluate(env, agent, episodes=100, step_cap=200, log=False) -> dict`: greedy runs counting `success`
+  (ended before the cap with reward > 0), `failure` (ended before the cap with reward <= 0), `cap`,
+  and `mean_steps`; prints the path log when `log=True`.
 Keep the code short, commented, and seeded.

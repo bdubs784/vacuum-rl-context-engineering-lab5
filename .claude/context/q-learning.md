@@ -14,10 +14,12 @@ Q(s, a) <- (1 - alpha) * Q(s, a) + alpha * sample
 ## Hyperparameters
 | Name | Role | Starting value |
 |---|---|---|
-| alpha | learning rate (how far each sample moves Q) | 0.1 (optionally decay over time) |
+| alpha | learning rate (how far each sample moves Q) | 0.5, decaying to 0.05 |
 | gamma | discount on future rewards | 0.9 |
-| epsilon | exploration rate for epsilon-greedy | 0.2, decaying toward 0.01 |
-| episodes | number of training episodes | 500–5000 |
+| epsilon | exploration rate for epsilon-greedy | 0.8, decaying to 0.05 |
+| episodes | number of training episodes | 2000 |
+
+These are the agent's defaults; the `/tune` skill picks the final values.
 
 ## Exploration
 - Epsilon-greedy: with probability epsilon take a random action, otherwise the argmax of Q.

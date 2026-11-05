@@ -10,6 +10,7 @@ Follow `.claude/context/experiments.md`:
 - Change one variable at a time and fix the seed per experiment.
 - For each configuration, output: the greedy policy as an arrow grid, one evaluation path log,
   the success rate over 100 greedy episodes (recharge / trap / step cap), and the reward-per-episode curve.
-- Compare the learned policy with a value-iteration (MDP) policy for the same living cost, as a sanity check.
+- Compare the learned policy with the MDP policy from `value_iteration()` in `src/vacuum_env.py`
+  for the same living cost, as a sanity check. Never read T or R yourself.
 
 Summarize findings in a short table plus 2–3 sentences per experiment.

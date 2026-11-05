@@ -12,7 +12,10 @@ Scope:
 - Implement `VacuumEnv` in `src/` with `reset()`, `step(action) -> (next_state, reward, done)`,
   and `actions(state)`, following both files exactly.
 - Movement: 80% intended, 10% each perpendicular; walls and the obstacle mean stay in place.
-- Make the living cost, gamma, step cap, and random seed constructor parameters.
+- Constructor: `VacuumEnv(living_cost=-0.04, step_cap=200, seed=None)`. States are `(x, y)` tuples,
+  actions are the strings `"N"`, `"E"`, `"S"`, `"W"`.
+- Provide `value_iteration(living_cost, gamma) -> {state: action}` (non-terminal states) in the same
+  file so experiments can compare against the MDP policy without anyone else touching T or R.
 
 Do not:
 - Implement any learning algorithm.
